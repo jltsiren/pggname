@@ -45,7 +45,11 @@ pub fn parse_gfa<G: Graph, R: BufRead>(reader: R) -> Result<(G, Option<GraphName
     let mut graph = G::new();
     let mut header_lines = Vec::new();
     for (i, line) in reader.split(b'\n').enumerate() {
-        let line = line.map_err(|e| format!("Error reading GFA line {}: {}", i + 1, e))?;
+        let mut line = line.map_err(|e| format!("Error reading GFA line {}: {}", i + 1, e))?;
+        // Tolerate CRLF line endings (e.g. files checked out on Windows).
+        if line.last() == Some(&b'\r') {
+            line.pop();
+        }
         if line.is_empty() {
             continue;
         }

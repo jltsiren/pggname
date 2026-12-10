@@ -1,5 +1,9 @@
 # Pggname releases
 
+## Current version
+
+* GFA parsing tolerates CRLF (Windows) line endings.
+
 ## Pggname 0.4.0 (2026-11-21)
 
 * Major rewrite of the `pggname` tool:
